@@ -30,5 +30,6 @@ body {
     --breakpoint-xxs: 20rem;      /* 320px */
     --breakpoint-xs: 23.4375rem;  /* 375px */
     --breakpoint-md: 47.8125rem;  /* 765px */
+    --breakpoint-xls: 64rem;  /* 765px */
     --breakpoint-xl: 90rem;
 }
