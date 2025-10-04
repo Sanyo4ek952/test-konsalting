@@ -21,7 +21,7 @@ export const GridTariffs: FC<Props> = ({ className, tariffs }) => {
   const [activeTariff, setActiveTariff] = useState("");
 
   return (
-    <div className="container max-w-[748px] mx-auto p-4">
+    <div className={cn("container  mx-auto", className)}>
       {/* Основная сетка */}
 
       <div className="xls:grid xls:grid-cols-3 flex flex-col grid-cols-1 gap-4 ">
@@ -40,27 +40,7 @@ export const GridTariffs: FC<Props> = ({ className, tariffs }) => {
               tariffs={tariff}
             />
           ))}
-
-        {/*<ItemTariff className={"col-span-3"} tariffs={bestTariff[0]} />*/}
-
-        {/*<ItemTariff className={"row-start-2"} tariffs={regularTariffs[0]} />*/}
-
-        {/*<div className="row-start-2">*/}
-        {/*  {" "}*/}
-        {/*  <ItemTariff tariffs={regularTariffs[1]} />*/}
-        {/*</div>*/}
-        {/*<div className="row-start-2">*/}
-        {/*  {" "}*/}
-        {/*  <ItemTariff tariffs={regularTariffs[2]} />*/}
-        {/*</div>*/}
       </div>
-
-      {/*<div className={"grid grid-cols-1 gap-3 lg:grid-cols-4"}>*/}
-      {/*  {tariffs &&*/}
-      {/*    tariffs.map((tariff) => (*/}
-      {/*      <ItemTariff key={tariff.id} tariffs={tariff} />*/}
-      {/*    ))}*/}
-      {/*</div>*/}
     </div>
   );
 };
