@@ -1,6 +1,6 @@
 "use client";
 import { FC } from "react";
-import { TariffResponse } from "@/api/tariffs";
+import { TariffResponse } from "@/api/tariffsApi";
 import { ItemTariff } from "@/features/tariffs/grid-tariffs/item-tariff/ItemTariff";
 import { cn } from "@/shared/lib";
 

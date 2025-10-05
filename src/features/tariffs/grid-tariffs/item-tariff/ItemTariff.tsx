@@ -1,9 +1,9 @@
 "use client";
 import { FC, HTMLAttributes, useEffect, useState } from "react";
-import { TariffResponse } from "@/api/tariffs";
 import { cn } from "@/shared/lib";
 import { setActiveTariff } from "@/store/slices/tariffActiveSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { TariffResponse } from "@/api/tariffsApi";
 
 interface Props extends HTMLAttributes<HTMLButtonElement> {
   className?: string;

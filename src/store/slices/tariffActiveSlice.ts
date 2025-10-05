@@ -1,6 +1,5 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { TariffResponse } from "@/api/tariffs";
-import { tariffsApi } from "@/api/tariffsApi";
+import { tariffsApi, TariffResponse } from "@/api/tariffsApi";
 
 interface TariffState {
   activeTariff: TariffResponse | null;
