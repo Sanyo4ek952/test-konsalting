@@ -16,10 +16,12 @@ export const ItemTariff: FC<Props> = ({ className, tariff }: Props) => {
   const endTime = seconds + minutes === 0;
   const { price, period, full_price, text, id, is_best } = tariff;
   const salePercent = Math.round(100 - (price * 100) / full_price);
+
   const setActiveHandler = () => {
     dispatch(setActiveTariff(tariff));
   };
   const [animate, setAnimate] = useState(false);
+
   useEffect(() => {
     if (endTime) {
       // когда таймер закончился, показываем новую цену с анимацией
@@ -30,7 +32,6 @@ export const ItemTariff: FC<Props> = ({ className, tariff }: Props) => {
       return () => clearTimeout(timer);
     }
   }, [endTime, price]);
-  console.log(activeTariff === tariff);
   return (
     <button
       onClick={setActiveHandler}
@@ -66,12 +67,12 @@ export const ItemTariff: FC<Props> = ({ className, tariff }: Props) => {
           {" "}
           <span
             className={cn(
-              "whitespace-nowrap max-md:text-[34px] max-xs:text-[30px] leading-none",
-              "transition-all duration-300 ease-out",
+              "whitespace-nowrap  max-md:text-[34px] max-xs:text-[30px] leading-none",
+              "transition-all text-white duration-300 ease-out",
               animate
                 ? "translate-y-[-100%] opacity-0"
                 : "translate-y-0 opacity-100",
-              is_best ? "text-primary" : "text-gray-400",
+              activeTariff === tariff ? "text-primary" : "text-white",
             )}
           >
             {!endTime ? price : full_price} P
