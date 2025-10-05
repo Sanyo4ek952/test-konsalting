@@ -1,5 +1,5 @@
 "use client";
-import { FC, HTMLAttributes } from "react";
+import { FC, HTMLAttributes, useEffect, useState } from "react";
 import { TariffResponse } from "@/api/tariffs";
 import { cn } from "@/shared/lib";
 import { setActiveTariff } from "@/store/slices/tariffActiveSlice";
@@ -12,11 +12,24 @@ interface Props extends HTMLAttributes<HTMLButtonElement> {
 export const ItemTariff: FC<Props> = ({ className, tariff }: Props) => {
   const dispatch = useAppDispatch();
   const activeTariff = useAppSelector((state) => state.tariff.activeTariff);
+  const { seconds, minutes } = useAppSelector((store) => store.time);
+  const endTime = seconds + minutes === 0;
   const { price, period, full_price, text, id, is_best } = tariff;
   const salePercent = Math.round(100 - (price * 100) / full_price);
   const setActiveHandler = () => {
     dispatch(setActiveTariff(tariff));
   };
+  const [animate, setAnimate] = useState(false);
+  useEffect(() => {
+    if (endTime) {
+      // когда таймер закончился, показываем новую цену с анимацией
+      setAnimate(true);
+      const timer = setTimeout(() => {
+        setAnimate(false);
+      }, 300); // длительность анимации
+      return () => clearTimeout(timer);
+    }
+  }, [endTime, price]);
   console.log(activeTariff === tariff);
   return (
     <button
@@ -54,18 +67,24 @@ export const ItemTariff: FC<Props> = ({ className, tariff }: Props) => {
           <span
             className={cn(
               "whitespace-nowrap max-md:text-[34px] max-xs:text-[30px] leading-none",
-              is_best && "text-primary",
+              "transition-all duration-300 ease-out",
+              animate
+                ? "translate-y-[-100%] opacity-0"
+                : "translate-y-0 opacity-100",
+              is_best ? "text-primary" : "text-gray-400",
             )}
           >
-            {price} P
+            {!endTime ? price : full_price} P
           </span>
-          <span
-            className={
-              "text-right text-[#919191] text-2xl max-md:text-[16px] max-xs:text-[14px] line-through "
-            }
-          >
-            {full_price} P
-          </span>
+          {!endTime && (
+            <span
+              className={cn(
+                "text-right text-[#919191] text-2xl max-md:text-[16px] max-xs:text-[14px] line-through ",
+              )}
+            >
+              {full_price} P
+            </span>
+          )}
         </div>
       </div>
 
