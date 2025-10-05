@@ -13,7 +13,7 @@ export const InfoTariff: FC<Props> = ({ className }) => {
         className,
       )}
     >
-      <AlertIcon />
+      <AlertIcon width={48} height={24} />
       <span>
         Следуя плану на 3 месяца и более, люди получают в 2 раза лучший
         результат, чем за 1 месяц

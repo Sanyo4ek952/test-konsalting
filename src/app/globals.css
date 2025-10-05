@@ -3,13 +3,14 @@
 :root {
     --background: #232829;
     --foreground: #9B9B9B;
+    --font-sans: 'Montserrat', Arial, Helvetica, sans-serif;
 }
 
 @theme inline {
     --color-background: var(--background);
     --color-foreground: var(--foreground);
     --color-primary: #FDB056;
-    --font-sans: var(--font-geist-sans);
+    --font-sans: var(--font-sans);
     --font-mono: var(--font-geist-mono);
 }
 
@@ -23,7 +24,7 @@
 body {
     background: var(--background);
     color: var(--foreground);
-    font-family: Arial, Helvetica, sans-serif;
+    font-family:var(--font-sans);
 }
 
 @theme {
@@ -32,4 +33,12 @@ body {
     --breakpoint-md: 47.8125rem;  /* 765px */
     --breakpoint-xls: 64rem;  /* 765px */
     --breakpoint-xl: 90rem;
+}
+@keyframes blink {
+    0%,  100% { background-color: #FDB056; }
+    50%{ background-color: #f6bd7c; }
+}
+
+.animate-blink {
+    animation: blink 1s infinite;
 }
