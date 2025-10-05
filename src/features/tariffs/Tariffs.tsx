@@ -54,7 +54,7 @@ export const Tariffs: FC<Props> = ({ className }) => {
           label={
             "Я согласен с офертой рекуррентных платежей и Политикой конфиденциальности "
           }
-          className={"mb-3"}
+          className={"mb-3 flex items-center"}
         />
         <Button
           onClick={handleSubmit}
